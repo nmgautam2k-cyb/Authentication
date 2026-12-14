@@ -1,0 +1,114 @@
+Need to track 
+-> CustomerDashboard
+-> AdminDashboard
+-> And replaced code for implementing passportjs
+
+//Sequelize allows use to perform database operation using JS methods instead of manually writing SQL queries
+1. difference between node modules, package-lock.json, package.json
+2. status code
+
+Status	Meaning
+200	     OK
+201	     Created
+400	     Bad Request
+401	     Unauthorized
+403	     Forbidden
+404	     Not Found
+409	     Conflict
+500	     Internal Server Error
+
+Authentication/
+│
+├── backend/
+│   │
+│   ├── config/
+│   │   └── database.js
+│   │
+│   ├── models/
+│   │   └── User.js
+│   │
+│   ├── controllers/
+│   │   └── authController.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── customerRoutes.js
+│   │   └── adminRoutes.js
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js
+│   │   └── roleMiddleware.js
+│   │
+│   ├── .env
+│   ├── .gitignore
+│   ├── server.js
+│   ├── package.json
+│   └── package-lock.json
+│
+│
+└── frontend/
+    │
+    ├── index.html
+    ├── login.html
+    ├── register.html
+    │
+    ├── customer/
+    │   └── dashboard.html
+    │
+    ├── admin/
+    │   └── dashboard.html
+    │
+    ├── css/
+    │   ├── style.css
+    │   ├── login.css
+    │   ├── register.css
+    │   └── dashboard.css
+    │
+    └── js/
+        ├── login.js
+        ├── register.js
+        ├── customerDashboard.js
+        └── adminDashboard.js
+
+
+
+
+Your current flow till now:
+1. Postman – Sends registration data.
+2. Express Router – Receives the API request.
+3. Controller – Handles registration logic.
+4. Sequelize – Communicates with PostgreSQL.
+5. PostgreSQL – Stores user information in "Users".
+
+
+Random_Token_Generator: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+
+
+//Json Web token
+JSON web token is used to identify the authenticated user when they access protected resources
+
+for example, after login how does our backend identifies Gautam is authenticated customer when he access customer dashboard
+
+three parts of JWT 
+
+Payloads contains user.id,user.email,user.role
+Never include password on payload, anyone can read if they have token
+
+
+//next() - Passes control to router handler intimate completion of work and profile route can access req.user.id,email etc
+
+//Router handler handles an incoming HTTP request at particlar endpoint and sends appropriate response
+//endpoint is the combination of HTTP method and URL
+
+//package.json is a main configuration file of node.js project and it contains project name and version ,project info.
+Dependencies(package required by the project) ,development dependencies and script to run the project
+
+//package-lock.json records the exact dependency version installed in your project, including the package that your dependencies depends on
+it helps to ensure that the same dependency version installed across different computers
+
+//req - contains information received from frontend
+//res - Used to send a response back to frontend
+
+//raw : true is a sequelize option that returns DB records as plain JS object instead of sequelize model instances.4
+
+//passportjs is an authentication for Node.js and Express(Login using google, login using github)
