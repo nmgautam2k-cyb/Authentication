@@ -13,7 +13,7 @@ function getSavedUser() {
   }
 }
 
-const savedUser = getSavedUser();
+const CUser = getSavedUser();
 
 function redirectToLogin() {
   localStorage.removeItem("token");
@@ -21,17 +21,17 @@ function redirectToLogin() {
   window.location.href = "../login.html";
 }
 
-if (!token || !savedUser || savedUser.role !== "customer") {
+if (!token || !CUser || CUser.role !== "customer") {
   redirectToLogin();
 } else {
-  customerNameEl.textContent = savedUser.name || "Customer";
+  customerNameEl.textContent = CUser.name || "Customer";
 }
 
 async function verifyCustomerSession() {
   try {
     const res = await fetch(`${API_BASE}/customer/dashboard`, {
       method: "GET",
-      credentials:"includes",
+      //credentials:"includes",
       headers: {
         Authorization: `Bearer ${token}`,
       },

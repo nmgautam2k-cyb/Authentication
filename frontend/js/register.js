@@ -42,3 +42,4 @@ regForm.addEventListener("submit", async (event) => {
     console.log("Register error:", error);
   }
 });
+

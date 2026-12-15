@@ -2,7 +2,7 @@ import User from "../models/User.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 
-//Rgister
+//Register
 export const register = async (req, res) => {       
   try {
     const name = req.body.name;
@@ -17,6 +17,7 @@ export const register = async (req, res) => {
 
     const existingUser = await User.findOne({
       where: { email: email },
+      raw:true
     });
 
     if (existingUser) {
@@ -32,6 +33,7 @@ export const register = async (req, res) => {
       email: email,
       password: hashedPassword,
       role: "customer",
+      
     });
 
     res.status(201).json({
@@ -41,6 +43,7 @@ export const register = async (req, res) => {
         name: newUser.name,
         email: newUser.email,
         role: newUser.role,
+
       },
     });
   } catch (error) {
@@ -60,13 +63,13 @@ export const login = async (req, res) => {
       return res.status(400).json({
         message: "Email and password are required",
       });
-    }
+    }                               
 
     const user = await User.findOne({
       where: { email: email },
-      raw: true,
+      raw: false
     });
-   
+
 
     if (!user) {
       return res.status(401).json({

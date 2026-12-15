@@ -36,7 +36,8 @@ const startServer = async () => {
     await sequelize.sync();
     console.log("Tables created successfully");
 
-    await seedAdmin();
+    await seedAdmin();          //seeds the admin into DB if not exists
+
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });

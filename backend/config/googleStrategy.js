@@ -30,7 +30,7 @@ async(accessToken,refreshToken,profile,done)=>{   //accessToken- used to access 
         }
 
         if(user){
-            user.googleID=googleID;
+            user.googleID=googleId;
             await user.save();
 
             return done(null,user);

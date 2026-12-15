@@ -1,7 +1,9 @@
+
+const API_BASE = "http://localhost:5000/api";
+
 const adminNameEl = document.getElementById("adminName");
 const logoutBtn = document.getElementById("logoutBtn");
 
-// Retrieve saved user information
 function getSavedUser() {
     try {
         return JSON.parse(localStorage.getItem("user") || "null");
@@ -11,7 +13,7 @@ function getSavedUser() {
 }
 
 const token = localStorage.getItem("token");
-const savedUser = getSavedUser();
+const User = getSavedUser();
 
 function redirectToLogin() {
     localStorage.removeItem("token");
@@ -19,13 +21,38 @@ function redirectToLogin() {
     window.location.href = "../login.html";
 }
 
-if (!token || !savedUser || savedUser.role !== "admin") {
+async function verifyAdmin() {
+    try {
+        const res = await fetch(`${API_BASE}/admin/dashboard`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        if (res.status === 401 || res.status === 403) {
+            redirectToLogin();
+            return;
+        }
+
+        if (!res.ok) {
+            console.log("Admin verification failed:", res.status);
+            return;
+        }
+
+    } catch (error) {
+        console.log("Admin verification failed", error);
+    }
+}
+
+if (!token || !User || User.role !== "admin") {
     redirectToLogin();
 } else {
-
-    if (savedUser.name) {
-        adminNameEl.textContent = savedUser.name;
+    if (User.name) {
+        adminNameEl.textContent = User.name;
     }
-    
+
     logoutBtn.addEventListener("click", redirectToLogin);
+
+    verifyAdmin();
 }

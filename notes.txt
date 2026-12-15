@@ -112,3 +112,7 @@ it helps to ensure that the same dependency version installed across different c
 //raw : true is a sequelize option that returns DB records as plain JS object instead of sequelize model instances.4
 
 //passportjs is an authentication for Node.js and Express(Login using google, login using github)
+
+//middleware is a express.js function executes between receiving request from frontend and sending response
+
+//JavaScript Debugger is a tool which is used to find errors,inspect variables and understand how JS code executes one by one
